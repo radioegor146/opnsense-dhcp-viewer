@@ -26,9 +26,10 @@ const opnSenseDhcpResponseType = z.object({
     address: z.string(),
     descr: z.string(),
     hostname: z.string(),
-    if_descr: z.string(),
+    if: z.string(),
+    if_descr: z.string().nullable(),
     mac: z.string(),
-    starts: z.string(),
+    starts: z.string().optional(),
     status: z.union([z.literal('offline'), z.literal('online')]),
     type: z.union([z.literal('static'), z.literal('dynamic')])
   })),
@@ -69,9 +70,9 @@ function parseOpnSenseDhcpResponse (result: z.infer<typeof opnSenseDhcpResponseT
     isOnline: row.status === 'online',
     isStatic: row.type === 'static',
     mac: row.mac,
-    network: row.if_descr,
+    network: row.if_descr ?? row.if,
     ouiVendor: getVendor(row.mac) ?? 'N/A',
-    startedAt: parseOpnSenseDate(row.starts)?.toISOString() ?? null
+    startedAt: row.starts ? (parseOpnSenseDate(row.starts)?.toISOString()) ?? null : null
   }))
 }
 

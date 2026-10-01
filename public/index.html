@@ -233,7 +233,7 @@
           const tr = document.createElement('tr')
           tr.appendChild(createTD(entry.isStatic ? '💅' : '', true))
           tr.appendChild(createTD(entry.ip))
-          tr.appendChild(createTD(entry.network === 'internal' ? '🏠' : (entry.network === 'guest' ? '👥' : entry.network), true))
+          tr.appendChild(createTD(entry.network === 'internal' ? '🏠' : (entry.network === 'guest' || entry.network == 'opt2' ? '👥' : entry.network), true))
           tr.appendChild(createTD(entry.hostname))
 
           const macTd = document.createElement('td')
